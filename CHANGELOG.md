@@ -23,6 +23,8 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - Routes now live in `src/pages/`.
+- Astro updated to 7.4.14 and `css-what` to 8.1.0. `npm audit` reports no vulnerabilities.
+- The breakpoint test accepts the range media-query syntax from Astro 7.
 - The projects menu opens and closes with animation through `src/scripts/motion.js`.
 - Navigation links and the project sub-menu now animate between states.
 - Fonts and images are served from `public/`.
