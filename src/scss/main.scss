@@ -8,6 +8,7 @@
 
 // Components
 @import "components/animations";
+@import "components/motion";
 @import "components/main-article";
 
 // layout
@@ -18,3 +19,6 @@
 // Pages
 @import "pages/art-de-col-1";
 @import "pages/art-de-col-2";
+
+// Responsive
+@import "responsive";

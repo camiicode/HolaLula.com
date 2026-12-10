@@ -61,11 +61,11 @@ body {
   @extend %wrap-wrap;
 }
 
-.light-grid { background-image: url("../media/images/light-grid.png"); }
+.light-grid { background-image: url("/media/images/light-grid.png"); }
 .dark-grid { 
-  background-image: url("../media/images/dark-grid.png"); 
+  background-image: url("/media/images/dark-grid.png"); 
   .lula-projects .lula-container {
-    background-image: url("../media/images/dark-grid.png");
+    background-image: url("/media/images/dark-grid.png");
     width: 75%;
     height: auto;
     min-height: 70vh;
@@ -92,4 +92,17 @@ body {
 .image-sidebar {
   position: fixed;
   right: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background-color: $charleston-green;
+  color: $floral-white;
+  font-family: $syne;
+  text-decoration: none;
+  &:focus { top: 1rem; }
 }
