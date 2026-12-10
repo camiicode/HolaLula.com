@@ -65,8 +65,8 @@ test('built CSS contains tablet and mobile breakpoints', async () => {
     await Promise.all(cssFiles.map((file) => readFile(new URL(`_astro/${file}`, dist), 'utf8')))
   ).join('\n');
 
-  assert.match(css, /max-width:\s*1024px/);
-  assert.match(css, /max-width:\s*640px/);
+  assert.match(css, /(max-width:\s*1024px|width\s*<=\s*1024px)/);
+  assert.match(css, /(max-width:\s*640px|width\s*<=\s*640px)/);
 });
 
 test('pages enable client-side view transitions and reveals', async () => {
