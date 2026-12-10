@@ -35,16 +35,18 @@ body {
   }
   &#adc {
     background-color: $floral-white;
-    overflow: hidden;
-    #wrap-wrap {
-      max-height: 100vh;
-    }
   }
   &#adc2 {
     background-color: $floral-white;
-    overflow: hidden;
+  }
+  &#adc,
+  &#adc2 {
+    overflow-x: hidden;
+    overflow-y: auto;
     #wrap-wrap {
-      max-height: 100vh;
+      max-height: none;
+      margin: auto 0;
+      padding-top: 2rem;
     }
     img.image-sidebar {
       width: auto;
