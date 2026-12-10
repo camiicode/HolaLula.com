@@ -14,6 +14,12 @@ All notable changes to this project are documented in this file.
 - Motion layer: client-side view transitions between pages, staggered reveals on load and scroll, and a staged projects menu with open and close steps.
 - Motion honours `prefers-reduced-motion: reduce`.
 
+### Fixed
+
+- Masked reveals no longer clip text that overflows its column.
+- The projects menu stays open: its trigger is now a button, so no page navigation resets it.
+- Content is revealed right away when it is already on screen, with a safety fallback if the scroll observer stays silent.
+
 ### Changed
 
 - Routes now live in `src/pages/`.

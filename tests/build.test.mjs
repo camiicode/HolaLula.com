@@ -100,3 +100,23 @@ test('motion script re-initializes after client-side navigation', async () => {
 
   assert.match(js, /astro:page-load/);
 });
+
+test('projects menu opens from a button, not a hash link', async () => {
+  const html = await readPage('index.html');
+
+  assert.match(html, /<button[^>]*id="open-projects-menu"/);
+  assert.doesNotMatch(html, /<a[^>]*id="open-projects-menu"/);
+});
+
+test('reveals use opacity and transform only, without clipping text', async () => {
+  const cssFiles = (await readdir(new URL('_astro/', dist))).filter((file) =>
+    file.endsWith('.css'),
+  );
+  const css = (
+    await Promise.all(cssFiles.map((file) => readFile(new URL(`_astro/${file}`, dist), 'utf8')))
+  ).join('\n');
+
+  assert.match(css, /\[data-reveal\]\.is-revealed\{[^}]*transform:none/);
+  assert.doesNotMatch(css, /\[data-reveal\][^{]*\{[^}]*clip-path/);
+  assert.doesNotMatch(css, /will-change:\s*opacity/);
+});

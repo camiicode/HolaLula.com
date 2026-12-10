@@ -6,6 +6,8 @@ const MENU_CLOSE_MS = 340;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let revealObserver;
+let revealFallback;
+let observerFired = false;
 let menuCloseTimer;
 
 function updateFocusedHeight() {
@@ -36,14 +38,31 @@ function setupReveals() {
 
   setRevealDelays();
   revealObserver?.disconnect();
+  window.clearTimeout(revealFallback);
+  observerFired = false;
 
   if (reduceMotion.matches) {
     elements.forEach((element) => element.classList.add('is-revealed'));
     return;
   }
 
+  // Reveal what the visitor already sees, without waiting for the observer.
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  elements.forEach((element) => {
+    const { top, bottom } = element.getBoundingClientRect();
+    if (top < viewportHeight && bottom > 0) {
+      element.classList.add('is-revealed');
+    }
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach((element) => element.classList.add('is-revealed'));
+    return;
+  }
+
   revealObserver = new IntersectionObserver(
     (entries) => {
+      observerFired = true;
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-revealed');
@@ -57,6 +76,14 @@ function setupReveals() {
     if (element.classList.contains('is-revealed')) return;
     revealObserver.observe(element);
   });
+
+  // Safety net: never leave content hidden if the observer stays silent.
+  revealFallback = window.setTimeout(() => {
+    if (observerFired) return;
+    document
+      .querySelectorAll(REVEAL_SELECTOR)
+      .forEach((element) => element.classList.add('is-revealed'));
+  }, 1200);
 }
 
 function setMenuIndexes() {

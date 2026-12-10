@@ -103,14 +103,11 @@ html.js-motion [data-reveal] {
   transform: translate3d(0, 1.5rem, 0);
   transition:
     opacity var(--lula-dur-base) var(--lula-ease-out) var(--lula-reveal-delay, 0ms),
-    transform var(--lula-dur-base) var(--lula-ease-out) var(--lula-reveal-delay, 0ms),
-    clip-path var(--lula-dur-slow) var(--lula-ease-out) var(--lula-reveal-delay, 0ms);
-  will-change: opacity, transform;
+    transform var(--lula-dur-base) var(--lula-ease-out) var(--lula-reveal-delay, 0ms);
 }
 
 html.js-motion [data-reveal="mask"] {
-  clip-path: inset(0 0 100% 0);
-  transform: translate3d(0, 0.5rem, 0);
+  transform: translate3d(0, 0.75rem, 0);
 }
 
 html.js-motion [data-reveal="left"] {
@@ -128,7 +125,6 @@ html.js-motion [data-reveal="scale"] {
 html.js-motion [data-reveal].is-revealed {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 0 0);
 }
 
 /* ---------- Navigation feedback ---------- */
@@ -147,6 +143,15 @@ html.js-motion [data-reveal].is-revealed {
 
 #open-projects-menu {
   position: relative;
+}
+
+.lula-nav-list__item--menu-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  line-height: inherit;
 }
 
 @keyframes lula-dot-pop {
@@ -194,22 +199,29 @@ html.js-motion [data-reveal].is-revealed {
 @keyframes lula-overlay-in {
   from {
     opacity: 0;
-    clip-path: inset(0 0 100% 0);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
   }
 }
 
 @keyframes lula-overlay-out {
   from {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
   }
   to {
     opacity: 0;
-    clip-path: inset(0 0 40% 0);
+  }
+}
+
+@keyframes lula-menu-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -258,7 +270,11 @@ html.js-motion [data-reveal].is-revealed {
 }
 
 .lula-projects.show-projects {
-  animation: lula-overlay-in 520ms var(--lula-ease-out) both;
+  animation: lula-overlay-in 320ms var(--lula-ease-out) both;
+}
+
+.lula-projects.show-projects .lula-container {
+  animation: lula-menu-panel-in 720ms var(--lula-ease-out) 60ms both;
 }
 
 .lula-projects.show-projects .lula-content-list__item {
@@ -307,11 +323,11 @@ html.js-motion [data-reveal].is-revealed {
   html.js-motion [data-reveal] {
     opacity: 1;
     transform: none;
-    clip-path: none;
     transition: none;
   }
 
   .lula-projects.show-projects,
+  .lula-projects.show-projects .lula-container,
   .lula-projects.show-projects .lula-content-list__item,
   .lula-projects.show-projects .lula-projects__close,
   .lula-projects.show-projects .lula-content-list__item:hover img,

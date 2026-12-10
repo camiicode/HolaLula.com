@@ -21,16 +21,15 @@ const { showProjectMenu = false } = Astro.props;
       </a>
     </li>
     <li class="lula-nav-list__item lula-nav-list__item--dot">
-      <a
-        href="#"
-        class="lula-nav-list__item--link"
+      <button
+        type="button"
+        class="lula-nav-list__item--link lula-nav-list__item--menu-trigger"
         id="open-projects-menu"
-        role="button"
         aria-expanded="false"
         aria-controls="lula-projects"
       >
         <span>projects</span>
-      </a>
+      </button>
     </li>
     <li class="lula-nav-list__item lula-nav-list__item--dot">
       <a href="#about" class="lula-nav-list__item--link">
