@@ -1,0 +1,75 @@
+---
+const projects = [
+  {
+    href: '/artesanias-de-colombia',
+    title: 'Artesanias <sub>de</sub> Colombia<sup>2018-20</sup>',
+    subtitle: 'Design Anthropology',
+    image: '/media/images/projects-link-3.jpg',
+    alt: 'Artesanias de Colombia',
+  },
+  {
+    href: '#',
+    title: 'Colcoffee <sup>20</sup>',
+    subtitle: 'Brand Design',
+    image: '/media/images/projects-link-4.jpg',
+    alt: 'Colcoffee',
+  },
+  {
+    href: '#',
+    title: 'Boomsi <sup>20</sup>',
+    subtitle: 'Design for play',
+    image: '/media/images/projects-link-5.jpg',
+    alt: 'Boomsi',
+  },
+  {
+    href: '#',
+    title: 'Claase <sup>20</sup>',
+    subtitle: 'Brand Design',
+    image: '/media/images/projects-link-2.png',
+    alt: 'Claase',
+  },
+  {
+    href: '#',
+    title: 'Red Earth District <sup>21</sup>',
+    subtitle: '',
+    image: '/media/images/projects-link-1.png',
+    alt: 'Red earth district',
+  },
+];
+---
+
+<section id="lula-projects" class="lula lula-projects" aria-label="Projects">
+  <button id="close-projects" class="lula-projects__close" type="button" aria-label="Close projects">
+    ×
+  </button>
+
+  <div class="lula-container">
+    <div class="lula-row">
+      <div class="lula-content">
+        <ul class="lula-content-list">
+          {
+            projects.map((project) => (
+              <li class="lula-content-list__item">
+                <a href={project.href} class="lula-content-list__item--link">
+                  <h2>
+                    <span
+                      class="lula-content-list__item--link-title"
+                      data-subtitle={project.subtitle}
+                      set:html={project.title}
+                    />
+                  </h2>
+                </a>
+                <img
+                  src={project.image}
+                  class="lula-content-list__item--img"
+                  alt={project.alt}
+                  loading="lazy"
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import '../scss/main.scss';
+import Nav from '../components/Nav.astro';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title: string;
+  bodyId: string;
+  mainId: string;
+  wrapClass?: string;
+  headerDark?: boolean;
+  showProjectMenu?: boolean;
+  sidebar?: boolean;
+}
+
+const {
+  title,
+  bodyId,
+  mainId,
+  wrapClass = 'lula lula-wrap grid dark-grid',
+  headerDark = false,
+  showProjectMenu = false,
+  sidebar = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Portfolio of Laura Lucía Torres Parra, integrated designer focused on products and brands." />
+    <meta property="og:title" content="Holalula | Design" />
+    <meta property="og:description" content="Portafolio Laura Lucia Torres Parra" />
+    <script is:inline>
+      document.documentElement.classList.add('js-motion');
+    </script>
+    <ClientRouter />
+    <link rel="icon" type="image/png" href="/media/favicon/favicon.png" />
+    <link rel="apple-touch-icon" type="image/png" href="/media/favicon/favicon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body id={bodyId} class="lula-home antialiased">
+    <a class="skip-link" href={`#${mainId}`}>Skip to content</a>
+
+    <div id="wrap-wrap" class={wrapClass}>
+      <header id="header" class:list={['lula', 'lula-header', headerDark && 'lula-header-dark']}>
+        <Nav showProjectMenu={showProjectMenu} />
+      </header>
+
+      <slot />
+    </div>
+
+    {sidebar && (
+      <img
+        src="/media/images/design-research-sidebar.JPG"
+        alt=""
+        aria-hidden="true"
+        data-reveal="right"
+        class="image-sidebar image-sidebar__right"
+      />
+    )}
+
+    <script>
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

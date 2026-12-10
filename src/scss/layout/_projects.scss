@@ -1,5 +1,24 @@
 .lula-projects {
   display: none;
+
+  &__close {
+    display: none;
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    z-index: 1000;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba($floral-white, 0.4);
+    border-radius: 50%;
+    background: transparent;
+    color: $floral-white;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  &.show-projects &__close { display: block; }
   &-active {
     .lula-navbar {
       z-index: 999;

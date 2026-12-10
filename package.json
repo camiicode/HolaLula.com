@@ -1,40 +1,21 @@
 {
-  "name": "portafolio-lula",
-  "version": "1.0.0",
-  "description": "Vista previa del portafolio de Laura Lucia Torres Parra",
-  "main": "index.js",
+  "name": "holalula.com",
+  "version": "2.0.0",
+  "description": "Portafolio de Laura Lucia Torres Parra",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coreDeiv/portafolio-lula.git"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "astro build && node --test tests/build.test.mjs",
+    "astro": "astro"
   },
   "author": "coredeiv",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/coreDeiv/portafolio-lula/issues"
-  },
-  "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/plugin-proposal-class-properties": "^7.18.6",
-    "@babel/preset-env": "^8.0.2",
-    "autoprefixer": "^10.4.23",
-    "browser-sync": "^3.0.4",
-    "flickity": "^2.2.1",
-    "gulp": "^4.0.2",
-    "gulp-babel": "^8.1.0",
-    "gulp-file-include": "^2.1.1",
-    "gulp-htmlmin": "^5.0.1",
-    "gulp-imagemin": "^9.2.0",
-    "gulp-postcss": "^10.0.0",
-    "gulp-sass": "^6.0.1",
-    "gulp-sourcemaps": "^2.6.4",
-    "gulp-uglify": "^3.0.1"
-  },
   "dependencies": {
-    "gulp-v3": "^3.12.1",
-    "node-sass": "^9.0.0"
-  },
-  "homepage": "https://github.com/coreDeiv/portafolio-lula#readme"
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.0.0",
+    "sass": "^1.77.0",
+    "tailwindcss": "^4.0.0"
+  }
 }

@@ -1,0 +1,345 @@
+/* =========================================================
+   Motion — page transitions, reveals and menu steps
+   ========================================================= */
+
+:root {
+  --lula-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --lula-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --lula-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --lula-dur-fast: 320ms;
+  --lula-dur-base: 720ms;
+  --lula-dur-slow: 1000ms;
+  --lula-stagger: 90ms;
+}
+
+/* ---------- Steps between views ---------- */
+
+@keyframes lula-view-leave {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -1.5%, 0) scale(0.99);
+  }
+}
+
+@keyframes lula-view-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2%, 0) scale(0.995);
+  }
+}
+
+@keyframes lula-nav-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lula-nav-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.75rem, 0);
+  }
+}
+
+@keyframes lula-content-leave {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -1rem, 0);
+  }
+}
+
+@keyframes lula-content-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+}
+
+#header {
+  view-transition-name: lula-nav;
+}
+
+#wrap-wrap > main {
+  view-transition-name: lula-view;
+}
+
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: lula-view-leave 360ms var(--lula-ease-in) both;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: lula-view-enter 760ms var(--lula-ease-out) both;
+}
+
+::view-transition-old(lula-nav) {
+  animation: lula-nav-leave 240ms var(--lula-ease-in) both;
+}
+
+::view-transition-new(lula-nav) {
+  animation: lula-nav-enter 640ms var(--lula-ease-out) both;
+}
+
+::view-transition-old(lula-view) {
+  animation: lula-content-leave 220ms var(--lula-ease-in) both;
+}
+
+::view-transition-new(lula-view) {
+  animation: lula-content-enter 620ms var(--lula-ease-out) both;
+}
+
+/* ---------- Appearances on scroll and page load ---------- */
+
+@keyframes lula-reveal-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity var(--lula-dur-base) var(--lula-ease-out) var(--lula-reveal-delay, 0ms),
+    transform var(--lula-dur-base) var(--lula-ease-out) var(--lula-reveal-delay, 0ms);
+}
+
+html.js-motion [data-reveal="mask"] {
+  transform: translate3d(0, 0.75rem, 0);
+}
+
+html.js-motion [data-reveal="left"] {
+  transform: translate3d(-2rem, 0, 0);
+}
+
+html.js-motion [data-reveal="right"] {
+  transform: translate3d(2rem, 0, 0);
+}
+
+html.js-motion [data-reveal="scale"] {
+  transform: scale(1.04);
+}
+
+html.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Navigation feedback ---------- */
+
+.lula-nav-list__item--link span {
+  transition:
+    color var(--lula-dur-fast) var(--lula-ease-out),
+    opacity var(--lula-dur-fast) var(--lula-ease-out);
+}
+
+.lula-nav-list__item--dot::before {
+  transition:
+    opacity var(--lula-dur-fast) var(--lula-ease-out),
+    transform var(--lula-dur-fast) var(--lula-ease-out);
+}
+
+#open-projects-menu {
+  position: relative;
+}
+
+.lula-nav-list__item--menu-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  line-height: inherit;
+}
+
+@keyframes lula-dot-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.lula-projects-active #open-projects-menu span {
+  color: $copper-penny !important;
+}
+
+.lula-projects-active #open-projects-menu::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.35rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: $copper-penny;
+  transform: translateY(-50%);
+  animation: lula-dot-pop 420ms var(--lula-ease-out) both;
+}
+
+.lula-nav-list-AdC {
+  transform: none;
+  transition:
+    opacity 0.5s var(--lula-ease-out),
+    transform 0.5s var(--lula-ease-out),
+    visibility 0.5s;
+}
+
+.hidden-menu {
+  transform: translateY(-0.5rem);
+}
+
+/* ---------- Projects menu: staged opening ---------- */
+
+@keyframes lula-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lula-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lula-menu-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lula-project-in {
+  from {
+    opacity: 0;
+    transform: translate3d(2rem, 1.25rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lula-project-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -1rem, 0);
+  }
+}
+
+@keyframes lula-close-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lula-thumb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lula-projects.show-projects {
+  animation: lula-overlay-in 320ms var(--lula-ease-out) both;
+}
+
+.lula-projects.show-projects .lula-container {
+  animation: lula-menu-panel-in 720ms var(--lula-ease-out) 60ms both;
+}
+
+.lula-projects.show-projects .lula-content-list__item {
+  animation: lula-project-in 760ms var(--lula-ease-out) both;
+  animation-delay: calc(120ms + var(--lula-item-index, 0) * var(--lula-stagger));
+}
+
+.lula-projects.show-projects .lula-projects__close {
+  animation: lula-close-in 480ms var(--lula-ease-out) 260ms both;
+}
+
+.lula-projects.show-projects .lula-content-list__item:hover img {
+  animation: lula-thumb-in 360ms var(--lula-ease-out) both;
+}
+
+.lula-projects.show-projects.is-closing {
+  animation: lula-overlay-out 320ms var(--lula-ease-in) both;
+}
+
+.lula-projects.show-projects.is-closing .lula-content-list__item {
+  animation: lula-project-out 240ms var(--lula-ease-in) both;
+  animation-delay: calc(var(--lula-item-index, 0) * 35ms);
+}
+
+.lula-projects.show-projects.is-closing .lula-projects__close,
+.lula-projects.show-projects.is-closing .lula-content-list__item:hover img {
+  animation: none;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(lula-nav),
+  ::view-transition-new(lula-nav),
+  ::view-transition-old(lula-view),
+  ::view-transition-new(lula-view) {
+    animation: none;
+  }
+
+  html.js-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .lula-projects.show-projects,
+  .lula-projects.show-projects .lula-container,
+  .lula-projects.show-projects .lula-content-list__item,
+  .lula-projects.show-projects .lula-projects__close,
+  .lula-projects.show-projects .lula-content-list__item:hover img,
+  .lula-projects.show-projects.is-closing,
+  .lula-projects.show-projects.is-closing .lula-content-list__item,
+  .lula-projects-active #open-projects-menu::before {
+    animation: none;
+  }
+
+  .hidden-menu,
+  .lula-nav-list__item--link span,
+  .lula-nav-list__item--dot::before {
+    transition: none;
+  }
+}

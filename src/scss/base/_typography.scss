@@ -4,69 +4,79 @@
 @font-face {
   font-family: 'IvyPresto';
   font-style: normal;
-  font-weight: normal;
-  src:  url('../fonts/IvyPresto bold italic.otf') format('otf'), 
-        url('../fonts/IvyPresto bold.otf') format('otf'), 
-        url('../fonts/IvyPresto italic.otf') format('otf'), 
-        url('../fonts/IvyPresto light italic.otf') format('otf'), 
-        url('../fonts/IvyPresto light.otf') format('otf'), 
-        url('../fonts/IvyPresto regular.otf') format('otf'), 
-        url('../fonts/IvyPresto semibold italic.otf') format('otf'), 
-        url('../fonts/IvyPresto semibold.otf') format('otf'), 
-        url('../fonts/IvyPresto thin italic.otf') format('otf'), 
-        url('../fonts/IvyPresto thin.otf') format('otf');
+  font-weight: 100;
+  font-display: swap;
+  src: url('/fonts/IvyPresto thin.otf') format('opentype');
 }
 
-/*
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: italic;
+  font-weight: 100;
+  font-display: swap;
+  src: url('/fonts/IvyPresto thin italic.otf') format('opentype');
+}
 
-IvyPresto Text Thin
-font-family: ivypresto-text, serif;
-font-weight: 100;
-font-style: normal;
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/IvyPresto light.otf') format('opentype');
+}
 
-IvyPresto Text Thin Italic
-font-family: ivypresto-text, serif;
-font-weight: 100;
-font-style: italic;
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/IvyPresto light italic.otf') format('opentype');
+}
 
-IvyPresto Text Light
-font-family: ivypresto-text, serif;
-font-weight: 300;
-font-style: normal;
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/IvyPresto regular.otf') format('opentype');
+}
 
-IvyPresto Text Light Italic
-font-family: ivypresto-text, serif;
-font-weight: 300;
-font-style: italic;
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/IvyPresto italic.otf') format('opentype');
+}
 
-IvyPresto Text Italic
-font-family: ivypresto-text, serif;
-font-weight: 400;
-font-style: italic;
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/IvyPresto semibold.otf') format('opentype');
+}
 
-IvyPresto Text Regular
-font-family: ivypresto-text, serif;
-font-weight: 400;
-font-style: normal;
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/IvyPresto semibold italic.otf') format('opentype');
+}
 
-IvyPresto Text SemiBold
-font-family: ivypresto-text, serif;
-font-weight: 600;
-font-style: normal;
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/IvyPresto bold.otf') format('opentype');
+}
 
-IvyPresto Text SemiBold Italic
-font-family: ivypresto-text, serif;
-font-weight: 600;
-font-style: italic;
-
-IvyPresto Text Bold
-font-family: ivypresto-text, serif;
-font-weight: 700;
-font-style: normal;
-
-IvyPresto Text Bold Italic
-font-family: ivypresto-text, serif;
-font-weight: 700;
-font-style: italic;
-
-*/
+@font-face {
+  font-family: 'IvyPresto';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/IvyPresto bold italic.otf') format('opentype');
+}

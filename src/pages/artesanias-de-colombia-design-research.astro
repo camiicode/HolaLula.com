@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Adc2 from '../components/Adc2.astro';
+import Projects from '../components/Projects.astro';
+---
+
+<BaseLayout
+  title="Lula · Artesanias de Colombia"
+  bodyId="adc2"
+  mainId="lula-adc-2"
+  wrapClass="lula lula-wrap no-grid"
+  headerDark={true}
+  showProjectMenu={true}
+  sidebar={true}
+>
+  <main id="lula-adc-2" class="lula-adc-2">
+    <Adc2 />
+  </main>
+
+  <Projects />
+</BaseLayout>

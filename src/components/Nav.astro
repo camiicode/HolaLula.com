@@ -1,0 +1,103 @@
+---
+interface Props {
+  showProjectMenu?: boolean;
+}
+
+const { showProjectMenu = false } = Astro.props;
+---
+
+<nav class="lula lula-nav lula-navbar" aria-label="Main">
+  <ul class="lula-nav-list">
+    <li class="lula-nav-list__item lula-nav-list__button">
+      <a href="/" class="lula-nav-list__item--link" id="hamburguer">
+        <div class="lula-nav-list__button--text active">
+          <span>home</span>
+        </div>
+        <div class="lula-nav-list__button--icon" data-icon="hamburguer" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </a>
+    </li>
+    <li class="lula-nav-list__item lula-nav-list__item--dot">
+      <button
+        type="button"
+        class="lula-nav-list__item--link lula-nav-list__item--menu-trigger"
+        id="open-projects-menu"
+        aria-expanded="false"
+        aria-controls="lula-projects"
+      >
+        <span>projects</span>
+      </button>
+    </li>
+    <li class="lula-nav-list__item lula-nav-list__item--dot">
+      <a href="#about" class="lula-nav-list__item--link">
+        <span>about</span>
+      </a>
+    </li>
+    <li class="lula-nav-list__item lula-nav-list__item--dot">
+      <a href="#cv" class="lula-nav-list__item--link">
+        <span>CV</span>
+      </a>
+    </li>
+  </ul>
+
+  <ul
+    class:list={[
+      'lula-nav-list',
+      'lula-nav-list-AdC',
+      !showProjectMenu && 'hidden-menu',
+    ]}
+    id="single-menu-project"
+  >
+    <li class="lula-nav-list__item lula-nav-list__item--title pre-divider">
+      <a
+        href="/artesanias-de-colombia-design-research"
+        class="lula-nav-list__item--link"
+        id="AdC"
+      >
+        <span>AdC</span>
+      </a>
+    </li>
+    <div class="lula-nav-list__item--divider"></div>
+    <li class="lula-nav-list__item lula-nav-list__item--dot">
+      <a href="#brand-design" class="lula-nav-list__item--link" id="brand-design">
+        <span>Brand Design</span>
+      </a>
+    </li>
+    <li
+      class:list={[
+        'lula-nav-list__item',
+        'lula-nav-list__item--dot',
+        'pre-divider',
+        showProjectMenu && 'active',
+      ]}
+    >
+      <a
+        href="/artesanias-de-colombia-design-research"
+        class="lula-nav-list__item--link"
+        id="design-research"
+        aria-current={showProjectMenu ? 'page' : undefined}
+      >
+        <span>Design Research</span>
+      </a>
+    </li>
+    <div class="lula-nav-list__item--divider"></div>
+    <li class="lula-nav-list__item lula-nav-list__item--dot">
+      <a href="#questions" class="lula-nav-list__item--link" id="questions">
+        <span>Questions</span>
+      </a>
+    </li>
+    <li class="lula-nav-list__item lula-nav-list__item--dot">
+      <a href="#process" class="lula-nav-list__item--link" id="process">
+        <span>Process</span>
+      </a>
+    </li>
+    <li class="lula-nav-list__item lula-nav-list__item--dot">
+      <a href="#output" class="lula-nav-list__item--link" id="output">
+        <span>Output</span>
+      </a>
+    </li>
+  </ul>
+</nav>
