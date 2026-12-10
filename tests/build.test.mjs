@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -119,4 +119,18 @@ test('reveals use opacity and transform only, without clipping text', async () =
   assert.match(css, /\[data-reveal\]\.is-revealed\{[^}]*transform:none/);
   assert.doesNotMatch(css, /\[data-reveal\][^{]*\{[^}]*clip-path/);
   assert.doesNotMatch(css, /will-change:\s*opacity/);
+});
+
+test('every image used by a built page exists in the output', async () => {
+  const pages = await htmlFiles(distPath);
+
+  for (const page of pages) {
+    const html = await readFile(page, 'utf8');
+    const sources = [...html.matchAll(/src="(\/media\/[^"]+)"/g)].map((match) => match[1]);
+
+    for (const source of sources) {
+      const file = fileURLToPath(new URL(`.${source}`, dist));
+      await assert.doesNotReject(access(file), `Missing asset ${source} in ${page}`);
+    }
+  }
 });
